@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-g" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intelligent Traffic System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom glowing effects */
+      .glow-green {
+        box-shadow: 0 0 5px #22c55e, 0 0 10px #22c55e, 0 0 15px #22c55e, 0 0 20px #22c55e;
+      }
+      .glow-yellow {
+        box-shadow: 0 0 5px #eab308, 0 0 10px #eab308, 0 0 15px #eab308, 0 0 20px #eab308;
+      }
+      .glow-red {
+        box-shadow: 0 0 5px #ef4444, 0 0 10px #ef4444, 0 0 15px #ef4444, 0 0 20px #ef4444;
+      }
+      .text-glow-cyan {
+        text-shadow: 0 0 5px #06b6d4, 0 0 10px #06b6d4;
+      }
+
+      /* Vehicle Animations */
+      @keyframes drive-south {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(100vh); opacity: 0; }
+      }
+      @keyframes drive-north {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-100vh); opacity: 0; }
+      }
+      @keyframes drive-east {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100vw); opacity: 0; }
+      }
+      @keyframes drive-west {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(-100vw); opacity: 0; }
+      }
+      .animate-drive-south { animation: drive-south 5s linear; animation-fill-mode: forwards; }
+      .animate-drive-north { animation: drive-north 5s linear; animation-fill-mode: forwards; }
+      .animate-drive-east { animation: drive-east 5s linear; animation-fill-mode: forwards; }
+      .animate-drive-west { animation: drive-west 5s linear; animation-fill-mode: forwards; }
+
+      /* Pedestrian Animations */
+      @keyframes walk-west {
+        from { right: -10%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        to { right: 110%; opacity: 0; }
+      }
+       @keyframes walk-east {
+        from { left: -10%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        to { left: 110%; opacity: 0; }
+      }
+      .animate-walk-west { animation: walk-west 12s linear forwards; }
+      .animate-walk-east { animation: walk-east 12s linear forwards; }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.21.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-900 text-gray-100">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

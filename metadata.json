@@ -1,0 +1,5 @@
+{
+  "name": "Intelligent Traffic System",
+  "description": "A real-time AI system that uses simulated live video and sensor data to dynamically optimize intersection signal timings, minimizing vehicle delays and ensuring pedestrian safety.",
+  "requestFramePermissions": []
+}
